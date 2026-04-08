@@ -15,6 +15,13 @@ type AuditFinding = {
 const logoSrc = "https://www.figma.com/api/mcp/asset/aab672b0-b53a-4d40-840a-a24ad4267e70";
 const avatarSrc = "https://www.figma.com/api/mcp/asset/e2ce98e1-233f-4f80-b2c6-25f08dfc479a";
 
+const heroStats = [
+  { value: "72%", label: "Faster issue triage" },
+  { value: "4x", label: "Sharper decision clarity" },
+  { value: "90m", label: "Typical audit turnaround" },
+  { value: "+28%", label: "Potential conversion lift" },
+];
+
 const scoreCards = [
   { label: "Heuristics Score", value: 83 },
   { label: "Usability Score", value: 81 },
@@ -118,22 +125,17 @@ function App() {
       <header className="topbar">
         <div className="page-width topbar__inner">
           <div className="topbar__left">
-            <button className="menu-button" type="button" aria-label="Open navigation">
-              <span />
-              <span />
-              <span />
-            </button>
             <a className="brand" href="/" aria-label="Xperion home">
               <img className="brand__logo" src={logoSrc} alt="Xperion logo" />
             </a>
+            <span className="brand-divider" aria-hidden="true" />
+            <div className="brand-product">
+              <strong>Experience Auditor</strong>
+              <span>AI UX review workspace</span>
+            </div>
           </div>
 
           <div className="topbar__actions">
-            <div className="search-chip" aria-hidden="true">
-              <SearchIcon />
-              <span>Search anything in Xperion</span>
-            </div>
-
             <button className="help-link" type="button" aria-label="Help">
               <HelpIcon />
               <span>Help</span>
@@ -147,40 +149,55 @@ function App() {
         </div>
       </header>
 
-      <div className="workspace-shell">
-        <aside className="side-rail" aria-label="Primary navigation">
-          {[0, 1, 2, 3].map((item) => (
-            <button key={item} className={`side-rail__button${item === 0 ? " side-rail__button--active" : ""}`} type="button" aria-label={`Navigation item ${item + 1}`}>
-              <span />
-            </button>
-          ))}
-        </aside>
-
-        <main className="main-content">
+      <main className="main-content">
           {!workspaceOpen ? (
             <div className="page-width intro-layout">
               <section className="hero-card hero-card--intro" aria-labelledby="hero-title">
                 <div className="hero-copy">
+                  <div className="hero-badge-row">
+                    <span className="hero-badge hero-badge--solid">Experience Auditor</span>
+                    <span className="hero-badge">Agent</span>
+                  </div>
                   <h1 className="hero-title" id="hero-title">
-                    <span className="hero-title__gradient">Experience</span>
-                    <span className="hero-title__light"> Auditor</span>
+                    AI-powered UX reviews for teams that need clarity fast.
                   </h1>
                   <p className="hero-subtitle hero-subtitle--strong">
-                    A focused UX audit agent that reviews websites and screenshots, then turns observations into clear, actionable recommendations.
+                    The Experience Auditor turns screenshots and live URLs into structured, consultant-style findings with priorities your team can actually act on.
                   </p>
                   <p className="hero-subtitle">
-                    Start with one input. After that, the workspace opens with your audit controls on the left and the working output on the right.
+                    Start with one input source, then move straight into a focused workspace where the analysis builds on the right and your controls stay anchored on the left.
                   </p>
                 </div>
 
                 <div className="hero-orbit" aria-hidden="true">
-                  <div className="hero-orbit__core">
+                  <div className="hero-visual-card hero-visual-card--primary">
+                    <div className="hero-visual-card__chrome">
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="hero-visual-card__body">
+                      <div className="hero-visual-card__line hero-visual-card__line--strong" />
+                      <div className="hero-visual-card__line" />
+                      <div className="hero-visual-card__line hero-visual-card__line--short" />
+                    </div>
+                  </div>
+                  <div className="hero-visual-card hero-visual-card--secondary">
                     <SparkIcon />
                   </div>
-                  <div className="hero-orbit__node hero-orbit__node--ux">UX</div>
-                  <div className="hero-orbit__node hero-orbit__node--ai">AI</div>
-                  <div className="hero-orbit__node hero-orbit__node--ia">IA</div>
+                  <div className="hero-visual-bubble hero-visual-bubble--ux">UX</div>
+                  <div className="hero-visual-bubble hero-visual-bubble--ai">AI</div>
+                  <div className="hero-visual-bubble hero-visual-bubble--ia">IA</div>
                 </div>
+              </section>
+
+              <section className="hero-metrics" aria-label="Audit benefits">
+                {heroStats.map((item) => (
+                  <article key={item.label} className="hero-metric-card">
+                    <strong>{item.value}</strong>
+                    <span>{item.label}</span>
+                  </article>
+                ))}
               </section>
 
               <section className="intro-panel" aria-labelledby="start-audit-title">
@@ -266,6 +283,33 @@ function App() {
             </div>
           ) : (
             <div className="page-width workspace-layout">
+              <section className="workspace-overview">
+                <div className="workspace-overview__copy">
+                  <div className="hero-badge-row hero-badge-row--dark">
+                    <span className="hero-badge hero-badge--dark-solid">Audit Workspace</span>
+                    <span className="hero-badge hero-badge--dark">Live analysis</span>
+                  </div>
+                  <h2>Run, review, and refine the audit in one focused workspace.</h2>
+                  <p>
+                    Keep the input context anchored on the left while the report builds on the right with a clearer hierarchy for summary, findings, and next actions.
+                  </p>
+                </div>
+                <div className="workspace-overview__stats" aria-label="Workspace highlights">
+                  <div className="workspace-overview__stat">
+                    <strong>4</strong>
+                    <span>Score dimensions</span>
+                  </div>
+                  <div className="workspace-overview__stat">
+                    <strong>2</strong>
+                    <span>Input modes</span>
+                  </div>
+                  <div className="workspace-overview__stat">
+                    <strong>1</strong>
+                    <span>Structured report</span>
+                  </div>
+                </div>
+              </section>
+
               <aside className="control-panel">
                 <div className="section-heading">
                   <div>
@@ -354,6 +398,9 @@ function App() {
                         <div>
                           <span className="section-heading__eyebrow">Executive Summary</span>
                           <h2>Promising product surface with avoidable friction around trust, clarity, and conversion momentum.</h2>
+                          <p className="report-card__lead">
+                            The experience is credible and visually strong, but it still leaves too much interpretation work at key decision moments.
+                          </p>
                         </div>
                         <div className="score-highlight">
                           <span>Overall UX Score</span>
@@ -383,8 +430,8 @@ function App() {
                     </article>
 
                     <div className="score-grid">
-                      {scoreCards.map((card) => (
-                        <article key={card.label} className="score-card">
+                      {scoreCards.map((card, index) => (
+                        <article key={card.label} className={`score-card score-card--tone-${index + 1}`}>
                           <strong>{card.value}</strong>
                           <span>{card.label}</span>
                         </article>
@@ -464,8 +511,7 @@ function App() {
               </section>
             </div>
           )}
-        </main>
-      </div>
+      </main>
     </div>
   );
 }
